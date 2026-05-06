@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Airflow runtime artifacts
+airflow/logs/
+airflow/*.db
+airflow/*.pid
+
+# dbt runtime artifacts
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# Great Expectations generated validation output
+great_expectations/validation_results/
+great_expectations/uncommitted/
+
+# Local data and object-store volumes
+data/
+tmp/
+*.parquet
+*.csv
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: raw_taxi
+    description: Raw and loaded NYC Taxi source tables populated by the Airflow ingestion/load step.
+    database: "{{ env_var('POSTGRES_DB', 'lakehouse') }}"
+    schema: "{{ env_var('RAW_SCHEMA', 'raw') }}"
+    tables:
+      - name: yellow_taxi_trips
+        description: Loaded NYC TLC yellow taxi trip records for one or more source months.
+        columns:
+          - name: trip_id
+            description: Stable row identifier assigned during load.
+            tests:
+              - not_null
+              - unique
+          - name: pickup_datetime
+            tests:
+              - not_null
+          - name: dropoff_datetime
+            tests:
+              - not_null
+          - name: pickup_location_id
+            tests:
+              - not_null
+          - name: dropoff_location_id
+            tests:
+              - not_null
+          - name: payment_type
+            tests:
+              - accepted_values:
+                  values: [0, 1, 2, 3, 4, 5, 6]
+                  quote: false
+                  config:
+                    where: "payment_type is not null"
+      - name: taxi_zone_lookup
+        description: NYC TLC taxi zone lookup table keyed by location_id.
+        columns:
+          - name: location_id
+            tests:
+              - not_null
+              - unique
+          - name: borough
+            tests:
+              - not_null
+          - name: zone
+            tests:
+              - not_null

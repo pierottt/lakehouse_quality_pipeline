@@ -1,0 +1,18 @@
+name: lakehouse_quality_pipeline
+version: 1.0.0
+config-version: 2
+
+profile: lakehouse_quality_pipeline
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  lakehouse_quality_pipeline:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: mart
+      +materialized: table

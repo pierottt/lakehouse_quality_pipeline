@@ -1,0 +1,6 @@
+duckdb
+minio
+pandas
+psycopg2-binary
+pyarrow
+requests

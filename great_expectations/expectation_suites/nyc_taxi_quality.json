@@ -1,0 +1,186 @@
+{
+  "suites": [
+    {
+      "name": "raw_yellow_taxi_trips",
+      "schema_env": "RAW_SCHEMA",
+      "default_schema": "raw",
+      "table_env": "RAW_TAXI_TABLE",
+      "default_table": "yellow_taxi_trips",
+      "critical": false,
+      "checks": [
+        {
+          "name": "required_columns_exist",
+          "type": "required_columns",
+          "columns": [
+            "pickup_datetime",
+            "dropoff_datetime",
+            "passenger_count",
+            "trip_distance",
+            "fare_amount",
+            "payment_type"
+          ]
+        },
+        {
+          "name": "raw_pickup_timestamp_not_null",
+          "type": "not_null",
+          "column": "pickup_datetime"
+        },
+        {
+          "name": "raw_dropoff_timestamp_not_null",
+          "type": "not_null",
+          "column": "dropoff_datetime"
+        },
+        {
+          "name": "raw_trip_distance_non_negative",
+          "type": "range",
+          "column": "trip_distance",
+          "min": 0,
+          "max": 500
+        },
+        {
+          "name": "raw_fare_amount_reasonable",
+          "type": "range",
+          "column": "fare_amount",
+          "min": -100,
+          "max": 1000
+        },
+        {
+          "name": "raw_passenger_count_reasonable",
+          "type": "range",
+          "column": "passenger_count",
+          "min": 0,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "name": "staging_taxi_trips",
+      "schema_env": "STAGING_SCHEMA",
+      "default_schema": "staging",
+      "table_env": "STAGING_TAXI_TABLE",
+      "default_table": "stg_nyc_taxi_trips",
+      "critical": true,
+      "checks": [
+        {
+          "name": "required_columns_exist",
+          "type": "required_columns",
+          "columns": [
+            "pickup_datetime",
+            "dropoff_datetime",
+            "passenger_count",
+            "trip_distance",
+            "fare_amount",
+            "payment_type"
+          ]
+        },
+        {
+          "name": "pickup_timestamp_not_null",
+          "type": "not_null",
+          "column": "pickup_datetime"
+        },
+        {
+          "name": "dropoff_timestamp_not_null",
+          "type": "not_null",
+          "column": "dropoff_datetime"
+        },
+        {
+          "name": "trip_distance_non_negative",
+          "type": "range",
+          "column": "trip_distance",
+          "min": 0,
+          "max": 500
+        },
+        {
+          "name": "fare_amount_reasonable",
+          "type": "range",
+          "column": "fare_amount",
+          "min": -100,
+          "max": 1000
+        },
+        {
+          "name": "passenger_count_reasonable",
+          "type": "range",
+          "column": "passenger_count",
+          "min": 0,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "name": "mart_daily_trip_summary",
+      "schema_env": "MART_SCHEMA",
+      "default_schema": "mart",
+      "table_env": "MART_DAILY_TABLE",
+      "default_table": "mart_daily_trip_summary",
+      "critical": true,
+      "checks": [
+        {
+          "name": "required_columns_exist",
+          "type": "required_columns",
+          "columns": [
+            "pickup_date",
+            "total_trips",
+            "total_fare_amount",
+            "avg_fare_amount",
+            "avg_trip_distance"
+          ]
+        },
+        {
+          "name": "trip_date_not_null",
+          "type": "not_null",
+          "column": "pickup_date"
+        },
+        {
+          "name": "no_duplicate_daily_keys",
+          "type": "unique_key",
+          "columns": [
+            "pickup_date"
+          ]
+        },
+        {
+          "name": "total_trips_non_negative",
+          "type": "range",
+          "column": "total_trips",
+          "min": 0
+        },
+        {
+          "name": "daily_revenue_non_negative",
+          "type": "range",
+          "column": "total_fare_amount",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "name": "pipeline_run_metadata",
+      "schema_env": "METADATA_SCHEMA",
+      "default_schema": "metadata",
+      "table_env": "PIPELINE_RUNS_TABLE",
+      "default_table": "pipeline_runs",
+      "critical": false,
+      "checks": [
+        {
+          "name": "required_columns_exist",
+          "type": "required_columns",
+          "columns": [
+            "pipeline_run_id",
+            "source_dataset_period",
+            "ingestion_status",
+            "dbt_status",
+            "great_expectations_status",
+            "raw_row_count",
+            "staging_row_count",
+            "mart_row_count",
+            "run_started_at",
+            "run_ended_at"
+          ]
+        },
+        {
+          "name": "pipeline_run_id_not_null",
+          "type": "not_null",
+          "column": "pipeline_run_id"
+        }
+      ]
+    }
+  ]
+}
